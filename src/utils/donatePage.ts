@@ -34,6 +34,7 @@ const isDonorboxReady = (widget: Element): boolean => {
 export const initDonorboxWidget = (): void => {
   const skeleton = document.getElementById("donorbox-skeleton");
   const widget = document.querySelector("dbox-widget");
+  const unavailable = document.getElementById("donorbox-unavailable");
   if (!skeleton || !widget) {
     return;
   }
@@ -52,6 +53,7 @@ export const initDonorboxWidget = (): void => {
 
   const reveal = (): void => {
     skeleton.style.display = "none";
+    if (unavailable) unavailable.hidden = true;
     widget.classList.remove("opacity-0");
     widget.classList.add("opacity-100");
     widget.removeAttribute("aria-hidden");
@@ -91,6 +93,20 @@ export const initDonorboxWidget = (): void => {
     if (observer || !observeShadowRoot()) check();
   }, READY_POLL_MS);
 
-  // Fallback in case the widget API changes and the ready markers disappear.
-  timeout = window.setTimeout(reveal, REVEAL_FALLBACK_MS);
+  const showUnavailable = (): void => {
+    skeleton.style.display = "none";
+    if (unavailable) unavailable.hidden = false;
+  };
+
+  timeout = window.setTimeout(() => {
+    timeout = undefined;
+    // Donorbox's script rendered something: assume the ready markers changed and reveal anyway.
+    if (widget.shadowRoot || !unavailable) {
+      reveal();
+      return;
+    }
+    // The script never loaded (e.g. Donorbox outage). Show the notice but keep polling so a
+    // late-loading form still replaces it; nothing is persisted, so the next visit starts fresh.
+    showUnavailable();
+  }, REVEAL_FALLBACK_MS);
 };

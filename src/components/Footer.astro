@@ -14,7 +14,10 @@ const footerNavItems = [
   { href: "/get-involved", label: "Get Involved" },
   { href: "/contact", label: "Contact" },
   { href: "/donate", label: "Donate" },
+];
+const legalNavItems = [
   { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/non-discrimination", label: "Non-Discrimination Statement" },
 ];
 ---
 
@@ -53,12 +56,32 @@ const footerNavItems = [
           </ul>
         </nav>
 
+        <nav aria-label="Legal" class="w-full">
+          <ul class="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 text-xs">
+            {
+              legalNavItems.map((item) => (
+                <li>
+                  <Link
+                    href={item.href}
+                    variant="subtle"
+                    showExternalIndicator={false}
+                    class="rounded-md px-2 py-1 text-text-subtle hover:text-text-default hover:underline hover:decoration-brand-secondary hover:underline-offset-4"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
         <hr class="mb-1 w-16 border-t border-border-default" />
 
         <div class="flex flex-col items-center gap-0.5">
           <p class="text-center text-[11px] text-text-subtle">
-            Copyright {year} Returning Citizens Assistance Network · RCAN is a 501(c)(3) organization
-            and donations are tax deductible.
+            Copyright {year} Returning Citizens Assistance Network · RCAN is a <span
+              class="[font-variant-ligatures:none] [font-feature-settings:'calt'_0]">501(c)(3)</span
+            > organization and donations are tax deductible.
           </p>
           <p class="text-center text-[11px] text-text-subtle">
             Built by{" "}

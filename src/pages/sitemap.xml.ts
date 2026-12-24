@@ -11,6 +11,7 @@ export const SITE_ROUTES = [
   "/contact",
   "/donate",
   "/privacy-policy",
+  "/non-discrimination",
 ] as const;
 
 export const buildSitemapXml = (baseSite: URL): string => {

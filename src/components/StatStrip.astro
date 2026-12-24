@@ -70,13 +70,18 @@ const formatNumber = (value: number, locale: boolean) =>
               aria-label={`${stat.prefix ?? ""}${stat.value} ${stat.label}`.trim()}
             >
               {stat.prefix && <span>{stat.prefix}</span>}
-              <span
-                class="inline-block min-w-16 tabular-nums"
-                data-count-target={getTargetNumber(stat.value)}
-                data-count-locale={usesLocale(stat.value) ? "true" : undefined}
-                aria-live="off"
-              >
-                {formatNumber(getTargetNumber(stat.value), usesLocale(stat.value))}
+              <span class="inline-grid tabular-nums">
+                <span class="invisible col-start-1 row-start-1" aria-hidden="true">
+                  {formatNumber(getTargetNumber(stat.value), usesLocale(stat.value))}
+                </span>
+                <span
+                  class="col-start-1 row-start-1 text-right"
+                  data-count-target={getTargetNumber(stat.value)}
+                  data-count-locale={usesLocale(stat.value) ? "true" : undefined}
+                  aria-live="off"
+                >
+                  {formatNumber(getTargetNumber(stat.value), usesLocale(stat.value))}
+                </span>
               </span>
               {getSuffix(stat.value) && <span>{getSuffix(stat.value)}</span>}
             </dd>

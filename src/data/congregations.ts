@@ -1,4 +1,7 @@
 export const congregations: { name: string; url?: string }[] = [
+  { name: "Adas Israel Congregation", url: "https://www.adasisrael.org/" },
+  { name: "Center DC", url: "https://centerdc.org/" },
+  { name: "Edlavitch DC Jewish Community Center", url: "https://www.edcjcc.org/" },
   { name: "Emory United Methodist Church", url: "https://emoryfellowship.org/" },
   { name: "Episcopal Church of the Redeemer", url: "https://www.redeemerbethesda.org" },
   { name: "Foundry United Methodist Church", url: "https://foundryumc.org" },
@@ -15,6 +18,7 @@ export const congregations: { name: string; url?: string }[] = [
   { name: "St. Augustine Episcopal Church", url: "https://www.staugustinesdc.org/" },
   { name: "St. Columba's Episcopal Church", url: "https://www.columba.org/" },
   { name: "St. Mark's Episcopal Church", url: "https://www.stmarks.net/" },
+  { name: "Sargent Memorial Presbyterian Church", url: "https://sargent-memorial-pc.org/" },
   { name: "Seekers Church", url: "https://www.seekerschurch.org" },
   { name: "Tifereth Israel Congregation", url: "https://www.tifereth-israel.org/" },
   { name: "Warner Memorial Presbyterian Church", url: "https://warnermemorial.org/" },

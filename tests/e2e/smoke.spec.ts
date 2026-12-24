@@ -9,6 +9,8 @@ const routes = [
   "/get-involved",
   "/contact",
   "/donate",
+  "/privacy-policy",
+  "/non-discrimination",
   "/404",
 ];
 

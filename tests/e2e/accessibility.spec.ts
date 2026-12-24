@@ -1,7 +1,19 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const routes = ["/", "/about", "/how-we-help", "/impact", "/get-involved", "/contact", "/donate"];
+const routes = [
+  "/",
+  "/about",
+  "/how-we-help",
+  "/who-we-are",
+  "/impact",
+  "/get-involved",
+  "/contact",
+  "/donate",
+  "/privacy-policy",
+  "/non-discrimination",
+  "/404",
+];
 
 const describeViolations = (
   violations: {
